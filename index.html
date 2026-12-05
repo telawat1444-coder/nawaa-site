@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نواة Digital Studio</title>
+<style>
+:root{--bg:#050f0b;--card:#0c1f17;--line:#12342a;--green:#22d68a;--green2:#0f8f5c;--silver:#d6dce2;--text:#eaf6f0;--muted:#8fa89d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;background:rgba(5,15,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:22px}
+.logo span{color:var(--green)}
+nav a{margin-inline-start:20px;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--green)}
+.hero{padding:90px 0 70px;text-align:center;background:radial-gradient(circle at 50% 0%,#0f6b47 0%,transparent 60%)}
+.hero h1{font-size:44px;margin-bottom:12px}
+.hero h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:18px;max-width:640px;margin:auto}
+.btn{display:inline-block;margin-top:30px;padding:14px 34px;border-radius:999px;background:linear-gradient(90deg,var(--green2),var(--green));color:#031a10;font-weight:700}
+.hero img{width:100%;max-width:820px;border-radius:18px;margin-top:50px;border:1px solid var(--line)}
+section{padding:70px 0}
+h2{font-size:30px;text-align:center;margin-bottom:10px}
+.sub{text-align:center;color:var(--muted);margin-bottom:40px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+.service b{display:block;font-size:17px;margin-bottom:6px;color:var(--silver)}
+.service span{color:var(--muted);font-size:14px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.app img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.app .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.app h3{font-size:20px}
+.head{display:flex;align-items:center;gap:12px}
+.ico{width:96px;height:96px;object-fit:contain;background:#fff;border-radius:18px;padding:6px;flex-shrink:0}
+.dl{display:inline-block;background:linear-gradient(90deg,var(--green2),var(--green));color:#031a10!important;border:none!important;font-weight:800;font-size:16px!important;padding:12px 22px!important;box-shadow:0 0 18px rgba(34,214,138,.45)}
+.info{font-size:13px;color:var(--muted)}
+.app p{color:var(--muted);font-size:15px;flex:1}
+.plats{display:flex;gap:6px;flex-wrap:wrap}
+.plat{font-size:12px;border:1px solid var(--green2);color:var(--green);padding:2px 10px;border-radius:999px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a{font-size:14px;border:1px solid #1d4a3a;padding:6px 14px;border-radius:8px}
+.links a:hover{border-color:var(--green)}
+.soon{font-size:14px;color:var(--muted)}
+.cta{text-align:center;background:linear-gradient(180deg,var(--bg),#0a2a1e)}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;color:var(--muted)}
+footer a{color:var(--green)}
+@media(max-width:600px){.hero h1{font-size:30px}nav a{margin-inline-start:12px;font-size:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">NAWAA <span>| نواة</span></div>
+    <nav>
+      <a href="#services">خدماتنا</a>
+      <a href="#apps">تطبيقاتنا</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>نواة .. <span>نحو مستقبل رقمي أذكى</span></h1>
+      <p>نصمم ونطور تطبيقات الويب والموبايل والكمبيوتر لتحويل أعمالك إلى منظومة رقمية متكاملة.</p>
+      <a class="btn" href="#contact">تواصل معنا الآن</a>
+      <img src="assets/hero.png" alt="نواة Digital Studio">
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>خدماتنا</h2>
+      <p class="sub">من الفكرة للتطبيق الجاهز</p>
+      <div class="services">
+        <div class="service"><b>تصميم الهويات البصرية</b><span>هوية تعكس شخصية مشروعك</span></div>
+        <div class="service"><b>تصميم وتطوير المواقع</b><span>مواقع سريعة وحديثة</span></div>
+        <div class="service"><b>تصميم وتطوير التطبيقات</b><span>Android و iOS و Windows</span></div>
+        <div class="service"><b>بناء المنصات والأنظمة الإدارية</b><span>لإدارة عملك بكفاءة</span></div>
+        <div class="service"><b>تصميم واجهات المستخدم</b><span>تجربة سهلة وواضحة</span></div>
+        <div class="service"><b>حلول التحول الرقمي</b><span>من الورق إلى النظام الرقمي</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <h2>تطبيقاتنا</h2>
+      <p class="sub">كل تطبيقات نواة في مكان واحد</p>
+      <div class="apps" id="apps-list"></div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <div class="wrap">
+      <h2>معاً نصنع الفرق</h2>
+      <p class="sub">ابتكار بلا حدود، شراكة حقيقية، وجودة في كل تفصيلة</p>
+      <a class="btn" href="https://wa.me/201040502479">واتساب: 01040502479</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>NAWAA Digital Studio | نواة</p>
+    <p><a href="mailto:info@nawaa.studio">info@nawaa.studio</a></p>
+  </div>
+</footer>
+
+<script>
+// لإضافة تطبيق جديد: أضف عنصر هنا. links فاضية = "قريباً"
+const apps = [
+  {
+    name: "منصة نواة التعليمية",
+    desc: "دورات ومحاضرات مباشرة وفيديوهات تعليمية، مع متابعة التقدم والإنجازات.",
+    img: "assets/education.png",
+    platforms: ["Android", "iOS", "Windows"],
+    links: []
+  },
+  {
+    name: "إدارة العيادات الطبية",
+    desc: "حجز المواعيد، إدارة المرضى والملفات الطبية، وتقارير وإحصائيات شاملة.",
+    img: "assets/clinic.png",
+    platforms: ["Android", "iOS", "Windows"],
+    links: []
+  },
+  {
+    name: "إدارة الحلقات والدروس",
+    desc: "تنظيم الحلقات والدروس، متابعة الطلاب والحضور، وإدارة المعلمين والمواعيد.",
+    img: "assets/halaqat.png",
+    platforms: ["Android", "iOS", "Windows"],
+    links: []
+  },
+  {
+    name: "إدارة المحلات والمتاجر",
+    desc: "إدارة المنتجات والمخزون والمبيعات والعملاء، مع تقارير مفصلة.",
+    img: "assets/store.png",
+    platforms: ["Android", "iOS", "Windows"],
+    links: []
+  },
+  {
+    name: "المصحف المرتل",
+    desc: "تطبيق موبايل لتلاوة واستماع القرآن الكريم بأعلى جودة، متوافق مع جميع الأجهزة.",
+    img: "assets/quran.png",
+    featured: true,
+    icon: "assets/mushaf-icon.png",
+    sheikh: "assets/sheikh.jpg",
+    info: "الإصدار 1.0 · الحزمة com.mushaf.murattil · المطوّر: Ahmed bin Ibrahim",
+    platforms: ["Android", "iOS"],
+    links: [{ label: "التنزيل مجاناً لأندرويد (APK)", url: "https://github.com/telawat1444-coder/mushaf-murattil-apk/releases/download/v1.0.0/mushaf-murattil-light.apk" }]
+  }
+];
+
+// المميّز يظهر الأول
+apps.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+document.getElementById("apps-list").innerHTML = apps.map(a => `
+  <article class="app">
+    <img src="${a.img}" alt="${a.name}">
+    <div class="body">
+      <div class="head">${a.icon ? `<img class="ico" src="${a.icon}" alt="">` : ""}<h3>${a.name}</h3>${a.sheikh ? `<img class="ico" src="${a.sheikh}" alt="">` : ""}</div>
+      <p>${a.desc}</p>
+      ${a.info ? `<p class="info">${a.info}</p>` : ""}
+      <div class="plats">${a.platforms.map(p => `<span class="plat">${p}</span>`).join("")}</div>
+      ${a.links.length
+        ? `<div class="links">${a.links.map(l => `<a class="dl" href="${l.url}" target="_blank" rel="noopener">⬇ ${l.label}</a>`).join("")}</div>`
+        : `<span class="soon">قريباً</span>`}
+    </div>
+  </article>`).join("");
+</script>
+</body>
+</html>
