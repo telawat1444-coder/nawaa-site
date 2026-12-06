@@ -50,6 +50,14 @@ h2{font-size:30px;text-align:center;margin-bottom:10px}
 .info{font-size:13px;color:var(--muted)}
 .dlc{font-size:14px;color:var(--green)}
 .lessons{padding-inline-start:18px;color:var(--text);font-size:15px}
+.modules details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px}
+.modules summary{cursor:pointer;font-weight:700;font-size:16px}
+.lr{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px;border-top:1px solid var(--line)}
+.lr .num{color:var(--green);font-weight:800;min-width:30px}
+.lr a{color:var(--text);flex:1}
+.lr a:hover{color:var(--green)}
+.lr span:not(.num):not(.soon-l){flex:1;color:var(--muted)}
+.soon-l{font-size:12px;color:var(--muted);white-space:nowrap}
 .app .body .btn{margin-top:auto;align-self:flex-start}
 .app p{color:var(--muted);font-size:15px;flex:1}
 .plats{display:flex;gap:6px;flex-wrap:wrap}
@@ -121,8 +129,18 @@ footer a{color:var(--green)}
           <div class="body">
             <h3>من الفكرة إلى التطبيق</h3>
             <p>تعلّم بناء تطبيقك خطوة بخطوة بمساعدة الذكاء الاصطناعي، من غير ما تكون مبرمج.</p>
-            <video controls preload="metadata" poster="assets/course.png" src="videos/ep01.mp4" style="width:100%;border-radius:12px;background:#000"></video>
-            <ol class="lessons" id="lessons"></ol>
+            <video id="player" controls preload="metadata" poster="assets/course.png" src="videos/ep01.mp4" style="width:100%;border-radius:12px;background:#000"></video>
+            <div id="modules" class="modules"></div>
+            <h4 style="margin-top:14px">بعد إتمام الكورس ستتعلم:</h4>
+            <ul class="lessons">
+              <li>فهم استخدام الذكاء الاصطناعي في صناعة التطبيقات.</li>
+              <li>تجهيز بيئة العمل والتعامل مع Claude Code.</li>
+              <li>تحويل الأفكار إلى خطط ومشروعات منظمة.</li>
+              <li>بناء واجهات التطبيق ووظائفه.</li>
+              <li>التعامل مع قواعد البيانات والأخطاء.</li>
+              <li>اختبار التطبيق وتحسينه.</li>
+              <li>تجهيز مشروع تطبيقي للإصدار.</li>
+            </ul>
             <p class="info"><b>في الكورس ده هتتعلم:</b> تحويل الفكرة لمشروع منظم، بناء التطبيق خطوة بخطوة، اختبار التطبيق واكتشاف الأخطاء، تطويره وتحسينه، واستخدام Claude Code وأدوات الذكاء الاصطناعي. ومفيش خبرة برمجة مطلوبة، هنبدأ من الصفر.</p>
             <p class="info">سعر الحجز المبكر: 799 جنيه، وبعد انطلاق الكورس يبقى 1,299 جنيه.</p>
             <p class="info">بداية الكورس يوم 1 يناير 2027. هنبدأ نرسل أكواد الدخول لمنصة الفيديوهات يوم 27 قبل الموعد، والدروس هتنزل فيديو بفيديو عشان ما نحملكش كتير.</p>
@@ -218,13 +236,52 @@ fetch("https://api.github.com/repos/telawat1444-coder/mushaf-murattil-apk/releas
     if (n !== null) document.getElementById("dl-count").textContent = `⬇ ${n} تحميل`;
   })
   .catch(() => {});
-// قائمة دروس الكورس: 26 حلقة، الأولى متاحة والباقي قريباً
-const lessonList = document.getElementById("lessons");
-for (let i = 1; i <= 26; i++) {
-  const li = document.createElement("li");
-  li.textContent = i === 1 ? "الدرس 1: من الفكرة إلى التطبيق (متاح الآن)" : `الدرس ${i} (قريباً)`;
-  lessonList.appendChild(li);
-}
+// وحدات الكورس و25 حلقة بالترتيب. الحلقة 1 فقط مرفوعة حالياً.
+const modules = [
+  { t: "اكتشف عالم صناعة التطبيقات", i: "🔍", l: [
+    "هل تستطيع صناعة تطبيق بدون أن تكون مبرمجًا؟",
+    "ما الفرق بين ChatGPT وClaude وClaude Code؟",
+    "ما هو Claude Code؟ وكيف يعمل؟",
+    "كيف يفكر المطورون؟ وكيف تساعدك أدوات الذكاء الاصطناعي؟",
+    "رحلة بناء التطبيق: من الفكرة إلى المنتج النهائي"] },
+  { t: "تجهيز بيئة العمل", i: "⚙️", l: [
+    "التعرف على متطلبات تشغيل Claude Code",
+    "تجهيز جهازك وبيئة العمل خطوة بخطوة",
+    "تثبيت Claude Code وإعداده لأول مرة",
+    "التعامل مع واجهة Claude Code وتنفيذ أول أمر"] },
+  { t: "حوّل فكرتك إلى مشروع احترافي", i: "💡", l: [
+    "كيف تختار فكرة تطبيق قابلة للتنفيذ؟",
+    "كيف تكتب وصفًا احترافيًا لفكرة تطبيقك؟",
+    "تحويل الفكرة إلى متطلبات ووظائف واضحة",
+    "رسم الشاشات وتجربة المستخدم قبل البرمجة",
+    "إنشاء خطة المشروع وتجهيز Claude Code للتنفيذ"] },
+  { t: "ابدأ صناعة تطبيقك", i: "🛠️", l: [
+    "إنشاء مشروع التطبيق وبناء هيكله الأساسي",
+    "تصميم واجهات التطبيق باحترافية",
+    "إضافة الوظائف والأزرار والتفاعلات",
+    "إنشاء قاعدة البيانات وربط أجزاء التطبيق",
+    "إضافة تسجيل المستخدمين وإدارة البيانات",
+    "تحويل التصميم إلى تطبيق يعمل بالفعل"] },
+  { t: "الاختبار والتطوير والإطلاق", i: "🚀", l: [
+    "كيف تختبر تطبيقك وتكتشف الأخطاء؟",
+    "إصلاح الأخطاء باستخدام Claude Code",
+    "تحسين الأداء وتجربة المستخدم",
+    "تجهيز التطبيق للإصدار النهائي وبناء نسخة قابلة للتثبيت",
+    "من مشروع تجريبي إلى منتج حقيقي: ماذا بعد؟"] }
+];
+const ordinals = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة"];
+let lessonNo = 0;
+document.getElementById("modules").innerHTML = modules.map((m, mi) => `
+  <details ${mi === 0 ? "open" : ""}>
+    <summary>${m.i} الوحدة ${ordinals[mi]}: ${m.t}</summary>
+    ${m.l.map(title => {
+      lessonNo++;
+      const num = String(lessonNo).padStart(2, "0");
+      return lessonNo === 1
+        ? `<div class="lr"><span class="num">${num}</span><a href="#player" onclick="document.getElementById('player').play()">${title}</a><span class="soon-l">متاح الآن</span></div>`
+        : `<div class="lr"><span class="num">${num}</span><span>${title}</span><span class="soon-l">لم يُنشر بعد</span></div>`;
+    }).join("")}
+  </details>`).join("");
 </script>
 </body>
 </html>
