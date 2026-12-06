@@ -121,9 +121,8 @@ footer a{color:var(--green)}
           <div class="body">
             <h3>من الفكرة إلى التطبيق</h3>
             <p>تعلّم بناء تطبيقك خطوة بخطوة بمساعدة الذكاء الاصطناعي، من غير ما تكون مبرمج.</p>
-            <ul class="lessons">
-              <li>الدرس 1: من الفكرة إلى التطبيق (قريباً)</li>
-            </ul>
+            <video controls preload="metadata" poster="assets/course.png" src="videos/ep01.mp4" style="width:100%;border-radius:12px;background:#000"></video>
+            <ol class="lessons" id="lessons"></ol>
             <p class="info"><b>في الكورس ده هتتعلم:</b> تحويل الفكرة لمشروع منظم، بناء التطبيق خطوة بخطوة، اختبار التطبيق واكتشاف الأخطاء، تطويره وتحسينه، واستخدام Claude Code وأدوات الذكاء الاصطناعي. ومفيش خبرة برمجة مطلوبة، هنبدأ من الصفر.</p>
             <p class="info">سعر الحجز المبكر: 799 جنيه، وبعد انطلاق الكورس يبقى 1,299 جنيه.</p>
             <p class="info">بداية الكورس يوم 1 يناير 2027. هنبدأ نرسل أكواد الدخول لمنصة الفيديوهات يوم 27 قبل الموعد، والدروس هتنزل فيديو بفيديو عشان ما نحملكش كتير.</p>
@@ -219,6 +218,13 @@ fetch("https://api.github.com/repos/telawat1444-coder/mushaf-murattil-apk/releas
     if (n !== null) document.getElementById("dl-count").textContent = `⬇ ${n} تحميل`;
   })
   .catch(() => {});
+// قائمة دروس الكورس: 26 حلقة، الأولى متاحة والباقي قريباً
+const lessonList = document.getElementById("lessons");
+for (let i = 1; i <= 26; i++) {
+  const li = document.createElement("li");
+  li.textContent = i === 1 ? "الدرس 1: من الفكرة إلى التطبيق (متاح الآن)" : `الدرس ${i} (قريباً)`;
+  lessonList.appendChild(li);
+}
 </script>
 </body>
 </html>
